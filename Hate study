@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Runner Game</title>
+  <style>
+    body { margin: 0; overflow: hidden; background: skyblue; touch-action: manipulation; }
+    canvas { display: block; background: #eee; width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+
+<canvas id="gameCanvas"></canvas>
+
+<script>
+let canvas = document.getElementById("gameCanvas");
+let ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let player = {
+  x: 50,
+  y: canvas.height - 100,
+  width: 50,
+  height: 50,
+  dy: 0,
+  jumpPower: -18,
+  gravity: 1.0,
+  grounded: true
+};
+
+let obstacles = [];
+let score = 0;
+let gameOver = false;
+
+window.addEventListener("touchstart", function() {
+  if (player.grounded && !gameOver) {
+    player.dy = player.jumpPower;
+    player.grounded = false;
+  } else if (gameOver) {
+    location.reload();
+  }
+});
+
+function spawnObstacle() {
+  let width = 100; // Text lekhar jonno ektu boro kora holo
+  obstacles.push({
+    x: canvas.width,
+    y: canvas.height - 100,
+    width: width,
+    height: 50,
+    speed: 7 + (score / 5)
+  });
+}
+
+function update() {
+  if (gameOver) return;
+
+  ctx.clearRect(0, 0, canvas
