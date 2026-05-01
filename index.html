@@ -20,14 +20,19 @@ let ctx = canvas.getContext("2d");
 canvas.width = window.innerWidth;
 canvas.height = window.innerHeight;
 
+// Player face image loading (Base64 is easier for mobile)
+let playerImg = new Image();
+// Eta holo ekta generic simple face icon base64 format-e
+playerImg.src = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI1MCIgZmlsbD0iI2ZmY2MwMCIvPjxjaXJjbGUgY3g9IjM1IiBjeT0iNDAiIHI9IjUiIGZpbGw9IiMwMDAiLz48Y2lyY2xlIGN4PSI2NSIgY3k9IjQwIiByPSI1IiBmaWxsPSIjMDAwIi8+PHBhdGggZD0iTTMwLDcwIEM0MCw4NSA2MCw4NSA3MCw3MCIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjUiIGZpbGw9Im5vbmUiLz48L3N2Zz4='; 
+
 let player = {
   x: 50,
   y: canvas.height - 100,
-  width: 40,
-  height: 40,
+  width: 50, // width and height same hole gool face hobe
+  height: 50, 
   dy: 0,
-  jumpPower: -15,
-  gravity: 0.8,
+  jumpPower: -18, // jump power ektu barano holo face r jonno
+  gravity: 1.0, // gravity o barano holo fast cholte
   grounded: true
 };
 
@@ -52,7 +57,7 @@ function spawnObstacle() {
     y: canvas.height - size - 50,
     width: size,
     height: size,
-    speed: 5 + (score / 10)
+    speed: 7 + (score / 5) // speed logic update kora hoyeche test korar jonno
   });
 }
 
@@ -71,9 +76,8 @@ function update() {
     player.grounded = true;
   }
 
-  // Draw Player
-  ctx.fillStyle = "red";
-  ctx.fillRect(player.x, player.y, player.width, player.height);
+  // Draw Player - RED BOX BAD DIYE FACE ICON
+  ctx.drawImage(playerImg, player.x, player.y, player.width, player.height);
 
   // Ground
   ctx.fillStyle = "green";
@@ -109,7 +113,10 @@ function update() {
   requestAnimationFrame(update);
 }
 
-update();
+// Image load howar por game chalu hobe
+playerImg.onload = function() {
+  update();
+};
 </script>
 </body>
 </html>
