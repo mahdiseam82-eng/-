@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Runner Game</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: skyblue;
+    }
+    canvas {
+      display: block;
+      margin: auto;
+      background: #eee;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="gameCanvas" width="400" height="600"></canvas>
+
+<script>
+let canvas = document.getElementById("gameCanvas");
+let ctx = canvas.getContext("2d");
+
+let player = {
+  x: 50,
+  y: 500,
+  width: 30,
+  height: 50,
+  dy: 0,
+  jumpPower: -12,
+  gravity: 0.6,
+  grounded: true
+};
+
+let obstacles = [];
+let score = 0;
+let gameOver = false;
+
+// jump
+document.addEventListener("keydown", function(e) {
+  if (e.code === "Space" && player.grounded) {
+    player.dy = player.jumpPower;
+    player.grounded = false;
+  }
+});
+
+function createObstacle() {
